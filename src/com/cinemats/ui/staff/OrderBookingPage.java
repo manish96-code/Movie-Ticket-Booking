@@ -375,6 +375,7 @@ public class OrderBookingPage extends JPanel {
         showsContainerPanel.setBorder(new EmptyBorder(8, 8, 24, 8));
         showsScroll = new JScrollPane(showsContainerPanel);
         showsScroll.setPreferredSize(new Dimension(0, 0));
+        showsScroll.getViewport().setScrollMode(JViewport.SIMPLE_SCROLL_MODE);
         showsScroll.setBorder(new LineBorder(Theme.BORDER_COLOR, 1, true));
         showsScroll.getViewport().setBackground(Color.WHITE);
         showsScroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
@@ -629,6 +630,7 @@ public class OrderBookingPage extends JPanel {
 
         cardsScroll = new JScrollPane(movieListPanel);
         cardsScroll.setPreferredSize(new Dimension(0, 0));
+        cardsScroll.getViewport().setScrollMode(JViewport.SIMPLE_SCROLL_MODE);
         cardsScroll.setBorder(new LineBorder(new Color(226, 232, 240), 1, true));
         cardsScroll.getViewport().setBackground(new Color(248, 250, 252));
         cardsScroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
@@ -1100,6 +1102,7 @@ public class OrderBookingPage extends JPanel {
 
         seatsScrollPane = new JScrollPane(seatPanel);
         seatsScrollPane.setPreferredSize(new Dimension(0, 0));
+        seatsScrollPane.getViewport().setScrollMode(JViewport.SIMPLE_SCROLL_MODE);
         seatsScrollPane.setBorder(null);
         seatsScrollPane.getViewport().setBackground(Color.WHITE);
         seatsScrollPane.getViewport().addMouseListener(seatPanner);
@@ -2003,7 +2006,6 @@ public class OrderBookingPage extends JPanel {
     // LOGIC: LOADING MOVIES & INTERACTIVE WORKFLOW
     // ==========================================================
     public void loadMovies() {
-        posterImageCache.clear();
         allMoviesList = MovieDAO.getAllMovies();
         selectedDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
         refreshDateFilterBar();
@@ -2694,14 +2696,14 @@ public class OrderBookingPage extends JPanel {
                 seatPanel.add(Box.createVerticalStrut(8));
             }
 
-            JPanel seatRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 2));
+            JPanel seatRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 3, 2));
             seatRow.setOpaque(false);
             seatRow.addMouseListener(seatPanner);
             seatRow.addMouseMotionListener(seatPanner);
 
             // Left Row Badge
             seatRow.add(createRowBadge(rowName));
-            seatRow.add(Box.createHorizontalStrut(6));
+            seatRow.add(Box.createHorizontalStrut(4));
 
             int totalInRow = seatsInRow.size();
             int leftCount, rightCount;
@@ -2728,18 +2730,18 @@ public class OrderBookingPage extends JPanel {
                 }
                 seatRow.add(btn);
 
-                // Left Aisle Walkway (32px gap)
+                // Left Aisle Walkway (18px gap)
                 if (leftCount > 0 && i == leftCount - 1) {
-                    seatRow.add(Box.createHorizontalStrut(32));
+                    seatRow.add(Box.createHorizontalStrut(18));
                 }
-                // Right Aisle Walkway (32px gap)
+                // Right Aisle Walkway (18px gap)
                 if (rightCount > 0 && i == centerEnd - 1) {
-                    seatRow.add(Box.createHorizontalStrut(32));
+                    seatRow.add(Box.createHorizontalStrut(18));
                 }
             }
 
             // Right Row Badge
-            seatRow.add(Box.createHorizontalStrut(6));
+            seatRow.add(Box.createHorizontalStrut(4));
             seatRow.add(createRowBadge(rowName));
 
             seatPanel.add(seatRow);
@@ -2810,7 +2812,7 @@ public class OrderBookingPage extends JPanel {
                 }
 
                 // Rounded seat
-                int arc = 8;
+                int arc = 6;
                 g2.setColor(bg);
                 g2.fillRoundRect(2, 2, w - 4, h - 4, arc, arc);
 
@@ -2820,13 +2822,13 @@ public class OrderBookingPage extends JPanel {
 
                 if (drawCross) {
                     g2.setColor(text);
-                    g2.setStroke(new BasicStroke(1.4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-                    int pad = 10;
+                    g2.setStroke(new BasicStroke(1.3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                    int pad = 8;
                     g2.drawLine(pad, pad, w - pad, h - pad);
                     g2.drawLine(w - pad, pad, pad, h - pad);
                 } else {
                     g2.setColor(text);
-                    g2.setFont(new Font("Segoe UI", Font.BOLD, 11));
+                    g2.setFont(new Font("Segoe UI", Font.BOLD, 10));
                     FontMetrics fm = g2.getFontMetrics();
                     String t = getText();
                     int tx = (w - fm.stringWidth(t)) / 2;
@@ -2839,7 +2841,7 @@ public class OrderBookingPage extends JPanel {
         };
 
         boolean isRecliner = "RECLINER".equalsIgnoreCase(type);
-        Dimension size = isRecliner ? new Dimension(42, 34) : new Dimension(34, 34);
+        Dimension size = isRecliner ? new Dimension(30, 26) : new Dimension(26, 26);
         btn.setPreferredSize(size);
         btn.setMinimumSize(size);
         btn.setMaximumSize(size);
@@ -2870,7 +2872,7 @@ public class OrderBookingPage extends JPanel {
         JLabel lbl = new JLabel(rowName, SwingConstants.CENTER);
         lbl.setFont(Theme.FONT_BOLD_SM);
         lbl.setForeground(Theme.TEXT_MUTED);
-        lbl.setPreferredSize(new Dimension(28, 34));
+        lbl.setPreferredSize(new Dimension(24, 26));
         lbl.setBackground(Theme.CARD_HOVER);
         lbl.setOpaque(true);
         lbl.setBorder(new LineBorder(Theme.BORDER_COLOR, 1, true));

@@ -12,7 +12,7 @@ import java.awt.*;
 public class ModernScrollBarUI extends BasicScrollBarUI {
 
     private int thickness = 10;
-    private static final Color TRACK_BG = new Color(241, 245, 249, 180);
+    private static final Color TRACK_BG = new Color(241, 245, 249);
     private static final Color THUMB_NORMAL = new Color(148, 163, 184, 220); // Slate-400
     private static final Color THUMB_HOVER = new Color(100, 116, 139, 240);  // Slate-500
     private static final Color THUMB_DRAG = new Color(71, 85, 105, 255);     // Slate-600

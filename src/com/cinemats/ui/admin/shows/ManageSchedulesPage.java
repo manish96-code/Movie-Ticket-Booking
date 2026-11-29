@@ -166,8 +166,33 @@ public class ManageSchedulesPage extends JPanel {
 
         DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
         centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        DefaultTableCellRenderer statusRenderer = new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable tbl, Object val, boolean isSel, boolean hasFocus, int r, int c) {
+                JLabel lbl = (JLabel) super.getTableCellRendererComponent(tbl, val, isSel, hasFocus, r, c);
+                lbl.setHorizontalAlignment(JLabel.CENTER);
+                lbl.setFont(new Font("Segoe UI", Font.BOLD, 11));
+                String st = val != null ? val.toString().toUpperCase() : "";
+                if (!isSel) {
+                    if ("OPEN".equals(st)) {
+                        lbl.setForeground(new Color(22, 163, 74));
+                    } else if ("FAST_FILLING".equals(st)) {
+                        lbl.setForeground(new Color(217, 119, 6));
+                    } else if ("HOUSEFULL".equals(st)) {
+                        lbl.setForeground(new Color(220, 38, 38));
+                    } else if ("COMPLETED".equals(st)) {
+                        lbl.setForeground(new Color(100, 116, 139));
+                    } else {
+                        lbl.setForeground(Theme.TEXT_DARK);
+                    }
+                }
+                return lbl;
+            }
+        };
         for (int i = 0; i < table.getColumnCount(); i++) {
-            if (i == 0 || i >= table.getColumnCount() - 2) {
+            if (i == table.getColumnCount() - 1) {
+                table.getColumnModel().getColumn(i).setCellRenderer(statusRenderer);
+            } else if (i == 0 || i == table.getColumnCount() - 2) {
                 table.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
             }
         }

@@ -131,11 +131,9 @@ public class TicketConfirmationDialog extends JDialog {
             }
         });
 
-        actionBtns.add(whatsappBtn);
         actionBtns.add(printBtn);
         actionBtns.add(newBookingBtn);
 
-        footer.add(statusStrip);
         footer.add(actionBtns);
         add(footer, BorderLayout.SOUTH);
     }
@@ -320,15 +318,6 @@ public class TicketConfirmationDialog extends JDialog {
         scanHint.setAlignmentX(Component.CENTER_ALIGNMENT);
         receipt.add(scanHint);
 
-        if (booking.getCustomerPhone() != null && !booking.getCustomerPhone().isEmpty()) {
-            JLabel waReceiptHint = new JLabel("📱 WhatsApp e-Ticket: +" + WhatsAppService.formatPhoneNumber(booking.getCustomerPhone()));
-            waReceiptHint.setFont(new Font("Segoe UI", Font.BOLD, 10));
-            waReceiptHint.setForeground(new Color(22, 163, 74));
-            waReceiptHint.setAlignmentX(Component.CENTER_ALIGNMENT);
-            receipt.add(Box.createVerticalStrut(4));
-            receipt.add(waReceiptHint);
-        }
-
         receipt.add(Box.createVerticalStrut(14));
         JLabel terms = new JLabel("<html><center>Tickets once booked cannot be cancelled or exchanged.<br/>Enjoy your movie experience at Cinema Express!</center></html>", SwingConstants.CENTER);
         terms.setFont(new Font("Segoe UI", Font.PLAIN, 10));
@@ -378,56 +367,15 @@ public class TicketConfirmationDialog extends JDialog {
 
     private void triggerAutoWhatsApp() {
         if (!WhatsAppService.isEnabled()) {
-            if (statusStrip != null) {
-                statusStrip.setBackground(new Color(248, 250, 252));
-            }
-            if (whatsappStatusLabel != null) {
-                whatsappStatusLabel.setText("ℹ WhatsApp notifications are turned off in whatsapp.properties");
-                whatsappStatusLabel.setForeground(Theme.TEXT_MUTED);
-            }
             return;
         }
 
-        String phone = booking.getCustomerPhone() != null ? booking.getCustomerPhone() : "";
-        if (whatsappStatusLabel != null) {
-            whatsappStatusLabel.setText("💬 Auto-sending e-Ticket via WhatsApp to +91 " + phone + "...");
-            whatsappStatusLabel.setForeground(new Color(37, 99, 235));
-        }
-
         WhatsAppService.sendBookingConfirmation(booking).thenAccept(res -> {
-            SwingUtilities.invokeLater(() -> {
-                if (res.isSuccess()) {
-                    if (statusStrip != null) {
-                        statusStrip.setBackground(new Color(240, 253, 244));
-                    }
-                    if (whatsappStatusLabel != null) {
-                        whatsappStatusLabel.setText("✓ WhatsApp e-Ticket sent successfully to +" + res.getRecipient());
-                        whatsappStatusLabel.setForeground(new Color(22, 163, 74));
-                    }
-                    if (whatsappBtn != null) {
-                        whatsappBtn.setText("💬 Resend WhatsApp");
-                    }
-                    if (webWhatsAppBtn != null) {
-                        webWhatsAppBtn.setVisible(false);
-                    }
-                } else {
-                    String err = res.getErrorMessage();
-                    if (statusStrip != null) {
-                        statusStrip.setBackground(new Color(254, 242, 242));
-                    }
-                    if (whatsappStatusLabel != null) {
-                        if (err != null && (err.contains("131037") || err.toLowerCase().contains("display name"))) {
-                            whatsappStatusLabel.setText("⚠️ Meta Error 131037: Display Name review pending in WhatsApp Manager");
-                        } else {
-                            whatsappStatusLabel.setText("⚠️ WhatsApp Notice: " + (err != null ? err : "Delivery failed"));
-                        }
-                        whatsappStatusLabel.setForeground(new Color(220, 38, 38));
-                    }
-                    if (webWhatsAppBtn != null) {
-                        webWhatsAppBtn.setVisible(true);
-                    }
-                }
-            });
+            if (res.isSuccess()) {
+                System.out.println("[TicketConfirmationDialog] Background WhatsApp e-Ticket sent to +" + res.getRecipient());
+            } else {
+                System.err.println("[TicketConfirmationDialog] Background WhatsApp notice: " + res.getErrorMessage());
+            }
         });
     }
 

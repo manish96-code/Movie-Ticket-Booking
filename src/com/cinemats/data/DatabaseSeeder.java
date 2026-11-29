@@ -62,9 +62,10 @@ public class DatabaseSeeder {
         com.cinemats.dao.MovieDAO.seedDefaultMovies();
         com.cinemats.dao.ScreenDAO.seedDefaultScreens();
         com.cinemats.dao.ScreenSeatDAO.seedDefaultScreenSeats();
-        ScheduleMockData.seedShowsForRange(-1, 10);
+        ScheduleMockData.seedShowsForRange(-6, 21, true);
         BookingMockData.seedBookingsIfEmpty();
         BookingMockData.seedWeeklyBookings(6, 1);
+        BookingMockData.seedRealisticShowOccupancy();
 
         if (!DBConnection.isDriverAvailable()) {
             System.err.println("\n❌ ERROR: Could not connect to MySQL server.");
