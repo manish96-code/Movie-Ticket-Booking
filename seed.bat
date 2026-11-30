@@ -46,10 +46,12 @@ if not exist bin mkdir bin
 echo [1/2] Compiling sources...
 if exist sources.txt del sources.txt
 for /r src %%F in (*.java) do (
-    echo "%%F">>sources.txt
+    set "SRC_PATH=%%F"
+    set "SRC_PATH=!SRC_PATH:\=/!"
+    echo "!SRC_PATH!">>sources.txt
 )
 
-"%JAVAC%" -d bin -cp "lib\*;src" @sources.txt
+"%JAVAC%" -encoding UTF-8 -d bin -cp "lib\*;src" @sources.txt
 set COMPILE_STATUS=%errorlevel%
 if exist sources.txt del sources.txt
 

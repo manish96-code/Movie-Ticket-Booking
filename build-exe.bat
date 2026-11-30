@@ -1,5 +1,5 @@
 @echo off
-setlocal
+setlocal enabledelayedexpansion
 cd /d "%~dp0"
 echo ========================================================
 echo   Building CinemaExpress.exe using jpackage...
@@ -12,13 +12,39 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-if not exist dist\CinemaExpress.jar (
-    echo [ERROR] dist\CinemaExpress.jar missing! Run run.bat first to build.
+if not exist "dist" mkdir dist
+if not exist "bin" mkdir bin
+
+echo [1/3] Compiling Java sources...
+if exist sources.txt del sources.txt
+for /r src %%F in (*.java) do (
+    set "SRC_PATH=%%F"
+    set "SRC_PATH=!SRC_PATH:\=/!"
+    echo "!SRC_PATH!">>sources.txt
+)
+javac -encoding UTF-8 -cp "lib\*" -d bin @sources.txt
+if %errorlevel% neq 0 (
+    del sources.txt 2>nul
+    echo [ERROR] Compilation failed!
+    pause
+    exit /b 1
+)
+del sources.txt 2>nul
+
+if exist "assets" xcopy /e /i /y "assets" "bin\assets" >nul
+
+echo [2/3] Packaging CinemaExpress.jar and bundling dependencies...
+copy /y "lib\*.jar" "dist\" >nul
+jar cfe dist\CinemaExpress.jar com.cinemats.Main -C bin .
+if %errorlevel% neq 0 (
+    echo [ERROR] Failed to create dist\CinemaExpress.jar!
     pause
     exit /b 1
 )
 
-echo Packaging CinemaExpress.exe...
+if exist "dist\CinemaExpress" rmdir /s /q "dist\CinemaExpress"
+
+echo [3/3] Packaging CinemaExpress.exe...
 jpackage --type app-image -d dist -n CinemaExpress ^
     --icon assets\icon.ico ^
     --main-class com.cinemats.Main ^
