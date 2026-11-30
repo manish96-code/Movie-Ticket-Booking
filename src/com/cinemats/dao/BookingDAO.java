@@ -413,9 +413,41 @@ public class BookingDAO {
         return null;
     }
 
+    /**
+     * Returns true only if the show for this booking has not yet started.
+     */
+    public static boolean isBookingCancellable(String showDate, String startTime) {
+        if (showDate == null || showDate.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            java.time.LocalDate d = java.time.LocalDate.parse(showDate.trim());
+            java.time.LocalDate today = java.time.LocalDate.now();
+            if (d.isBefore(today)) {
+                return false;
+            }
+            if (d.isAfter(today)) {
+                return true;
+            }
+            int startMins = ShowDAO.parseTimeToMinutes(startTime);
+            if (startMins < 0) {
+                return false;
+            }
+            java.time.LocalTime st = java.time.LocalTime.of((startMins / 60) % 24, startMins % 60);
+            java.time.LocalDateTime showStart = java.time.LocalDateTime.of(d, st);
+            return showStart.isAfter(java.time.LocalDateTime.now());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public static boolean cancelBooking(String bookingNumber) {
         Booking b = getBookingByNumber(bookingNumber);
         if (b == null) return false;
+        if ("CANCELLED".equalsIgnoreCase(b.getStatus()) || !isBookingCancellable(b.getShowDate(), b.getStartTime())) {
+            System.err.println("[BookingDAO] Cancellation rejected: show has already started or completed (" + b.getShowDate() + " " + b.getStartTime() + ").");
+            return false;
+        }
 
         Connection conn = null;
         try {

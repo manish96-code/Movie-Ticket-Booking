@@ -540,11 +540,18 @@ public class BookingHistoryPage extends JPanel {
 
         if (hasSelection) {
             int modelRow = bookingTable.convertRowIndexToModel(selectedRow);
+            String showDate = String.valueOf(tableModel.getValueAt(modelRow, 4));
+            String showTime = String.valueOf(tableModel.getValueAt(modelRow, 5));
             String status = String.valueOf(tableModel.getValueAt(modelRow, 8));
             boolean isConfirmed = "CONFIRMED".equalsIgnoreCase(status);
-            cancelBookingBtn.setEnabled(isConfirmed);
+            boolean canCancel = isConfirmed && BookingDAO.isBookingCancellable(showDate, showTime);
+            cancelBookingBtn.setEnabled(canCancel);
+            cancelBookingBtn.setToolTipText(canCancel
+                    ? "Cancel this upcoming booking and release seats"
+                    : (isConfirmed ? "Cannot cancel: this show has already started or completed" : "Booking is already cancelled"));
         } else {
             cancelBookingBtn.setEnabled(false);
+            cancelBookingBtn.setToolTipText(null);
         }
     }
 
@@ -591,11 +598,21 @@ public class BookingHistoryPage extends JPanel {
         String bookingNumber = String.valueOf(tableModel.getValueAt(modelRow, 0));
         String customer = String.valueOf(tableModel.getValueAt(modelRow, 1));
         String movie = String.valueOf(tableModel.getValueAt(modelRow, 2));
+        String showDate = String.valueOf(tableModel.getValueAt(modelRow, 4));
+        String showTime = String.valueOf(tableModel.getValueAt(modelRow, 5));
         String status = String.valueOf(tableModel.getValueAt(modelRow, 8));
 
         if ("CANCELLED".equalsIgnoreCase(status)) {
             JOptionPane.showMessageDialog(this, "This booking is already cancelled.",
                     "Already Cancelled", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        if (!BookingDAO.isBookingCancellable(showDate, showTime)) {
+            JOptionPane.showMessageDialog(this,
+                    "This show (" + showDate + " at " + showTime + ") has already started or completed.\n"
+                            + "Past or running show tickets cannot be cancelled.",
+                    "Cancellation Not Allowed", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -874,7 +891,7 @@ public class BookingHistoryPage extends JPanel {
                 receiptDialog.setVisible(true);
             });
 
-            if (isConfirmed) {
+            if (isConfirmed && BookingDAO.isBookingCancellable(booking.getShowDate(), booking.getStartTime())) {
                 JButton cancelBtn = Theme.createSecondaryButton("🚫 Cancel Booking");
                 cancelBtn.setPreferredSize(new Dimension(140, 36));
                 cancelBtn.setForeground(Theme.ACCENT_RED);
