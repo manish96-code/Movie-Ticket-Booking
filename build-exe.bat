@@ -34,13 +34,17 @@ del sources.txt 2>nul
 if exist "assets" xcopy /e /i /y "assets" "bin\assets" >nul
 
 echo [2/3] Packaging CinemaExpress.jar and bundling dependencies...
-copy /y "lib\*.jar" "dist\" >nul
-jar cfe dist\CinemaExpress.jar com.cinemats.Main -C bin .
+if exist "build_input" rmdir /s /q "build_input"
+mkdir build_input
+copy /y "lib\*.jar" "build_input\" >nul
+jar cfe build_input\CinemaExpress.jar com.cinemats.Main -C bin .
 if %errorlevel% neq 0 (
-    echo [ERROR] Failed to create dist\CinemaExpress.jar!
+    rmdir /s /q "build_input" 2>nul
+    echo [ERROR] Failed to create CinemaExpress.jar!
     pause
     exit /b 1
 )
+copy /y "build_input\CinemaExpress.jar" "dist\CinemaExpress.jar" >nul
 
 if exist "dist\CinemaExpress" rmdir /s /q "dist\CinemaExpress"
 
@@ -49,7 +53,8 @@ jpackage --type app-image -d dist -n CinemaExpress ^
     --icon assets\icon.ico ^
     --main-class com.cinemats.Main ^
     --main-jar CinemaExpress.jar ^
-    -i dist\
+    -i build_input
+rmdir /s /q "build_input" 2>nul
 
 if exist "db.properties" copy /y "db.properties" "dist\CinemaExpress\" >nul
 if exist "whatsapp.properties" copy /y "whatsapp.properties" "dist\CinemaExpress\" >nul
