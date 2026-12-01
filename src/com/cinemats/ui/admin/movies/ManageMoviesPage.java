@@ -198,7 +198,8 @@ public class ManageMoviesPage extends JPanel {
                 m.getShortDuration(),
                 m.getCertificate(),
                 m.getReleaseDate().isEmpty() ? "—" : m.getReleaseDate(),
-                formatStatus(m.getStatus())
+                formatStatus(m.getStatus()),
+                m.getGstLabel()
             });
         }
         countBadge.setText(movies.size() + " Movies");

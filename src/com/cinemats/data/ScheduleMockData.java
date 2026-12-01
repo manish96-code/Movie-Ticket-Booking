@@ -77,77 +77,86 @@ public final class ScheduleMockData {
         }
     }
 
-    // Schedule Pattern 0 (Clean, non-overlapping 4-slot multiplex schedule per screen)
+    // Schedule Pattern 0 (Clean, non-overlapping 5-slot multiplex schedule per screen with multi-screen hits)
     private static List<ShowTemplate> getPattern0Templates(int dayOffset) {
         List<ShowTemplate> list = new ArrayList<>();
 
         // Screen 1: Audi 1 (Grand IMAX - 200 seats)
-        list.add(new ShowTemplate("Gladiator II", 1, dayOffset, "09:30 AM", "12:15 PM"));
-        list.add(new ShowTemplate("Dune: Part Two", 1, dayOffset, "01:15 PM", "04:15 PM"));
-        list.add(new ShowTemplate("Interstellar", 1, dayOffset, "05:00 PM", "08:00 PM"));
-        list.add(new ShowTemplate("Deadpool & Wolverine", 1, dayOffset, "08:45 PM", "11:15 PM"));
+        list.add(new ShowTemplate("Dune: Part Two", 1, dayOffset, "09:00 AM", "11:50 AM"));
+        list.add(new ShowTemplate("Gladiator II", 1, dayOffset, "12:30 PM", "03:05 PM"));
+        list.add(new ShowTemplate("Pushpa 2: The Rule", 1, dayOffset, "04:00 PM", "07:20 PM"));
+        list.add(new ShowTemplate("Interstellar", 1, dayOffset, "08:00 PM", "10:55 PM"));
+        list.add(new ShowTemplate("Deadpool & Wolverine", 1, dayOffset, "11:30 PM", "01:45 AM"));
 
         // Screen 2: Audi 2 (Dolby Atmos 4K - 150 seats)
-        list.add(new ShowTemplate("Pushpa 2: The Rule", 2, dayOffset, "10:00 AM", "01:20 PM"));
-        list.add(new ShowTemplate("Stree 2", 2, dayOffset, "02:00 PM", "04:40 PM"));
-        list.add(new ShowTemplate("Singham Again", 2, dayOffset, "05:30 PM", "08:20 PM"));
-        list.add(new ShowTemplate("Bhool Bhulaiyaa 3", 2, dayOffset, "09:15 PM", "12:00 AM"));
+        list.add(new ShowTemplate("Pushpa 2: The Rule", 2, dayOffset, "09:30 AM", "12:50 PM"));
+        list.add(new ShowTemplate("Stree 2", 2, dayOffset, "01:30 PM", "04:05 PM"));
+        list.add(new ShowTemplate("Singham Again", 2, dayOffset, "04:45 PM", "07:35 PM"));
+        list.add(new ShowTemplate("Bhool Bhulaiyaa 3", 2, dayOffset, "08:15 PM", "11:00 PM"));
+        list.add(new ShowTemplate("Kalki 2898 AD", 2, dayOffset, "11:30 PM", "02:35 AM"));
 
         // Screen 3: Audi 3 (Cine Royale 3D - 300 seats)
-        list.add(new ShowTemplate("Mufasa: The Lion King", 3, dayOffset, "09:45 AM", "12:00 PM"));
-        list.add(new ShowTemplate("Spider-Man: Across The Spider-Verse", 3, dayOffset, "01:30 PM", "04:00 PM"));
-        list.add(new ShowTemplate("Oppenheimer", 3, dayOffset, "05:15 PM", "08:25 PM"));
-        list.add(new ShowTemplate("Avatar: The Way of Water", 3, dayOffset, "09:00 PM", "12:15 AM"));
+        list.add(new ShowTemplate("Mufasa: The Lion King", 3, dayOffset, "09:15 AM", "11:25 AM"));
+        list.add(new ShowTemplate("Kalki 2898 AD", 3, dayOffset, "12:15 PM", "03:20 PM"));
+        list.add(new ShowTemplate("Deadpool & Wolverine", 3, dayOffset, "04:00 PM", "06:15 PM"));
+        list.add(new ShowTemplate("Oppenheimer", 3, dayOffset, "07:00 PM", "10:05 PM"));
+        list.add(new ShowTemplate("Pushpa 2: The Rule", 3, dayOffset, "10:35 PM", "01:55 AM"));
 
         return list;
     }
 
-    // Schedule Pattern 1 (Rotated non-overlapping slots featuring Kalki, Fighter, Inception, Jawan)
+    // Schedule Pattern 1 (Rotated non-overlapping slots with 2-3 screens for latest hits)
     private static List<ShowTemplate> getPattern1Templates(int dayOffset) {
         List<ShowTemplate> list = new ArrayList<>();
 
         // Screen 1: Audi 1 (Grand IMAX - 200 seats)
-        list.add(new ShowTemplate("Inception", 1, dayOffset, "09:30 AM", "12:15 PM"));
-        list.add(new ShowTemplate("Kalki 2898 AD", 1, dayOffset, "01:15 PM", "04:25 PM"));
-        list.add(new ShowTemplate("Interstellar", 1, dayOffset, "05:00 PM", "08:00 PM"));
-        list.add(new ShowTemplate("The Dark Knight", 1, dayOffset, "08:45 PM", "11:30 PM"));
+        list.add(new ShowTemplate("Gladiator II", 1, dayOffset, "09:00 AM", "11:35 AM"));
+        list.add(new ShowTemplate("Kalki 2898 AD", 1, dayOffset, "12:15 PM", "03:20 PM"));
+        list.add(new ShowTemplate("Dune: Part Two", 1, dayOffset, "04:00 PM", "06:50 PM"));
+        list.add(new ShowTemplate("Pushpa 2: The Rule", 1, dayOffset, "07:30 PM", "10:50 PM"));
+        list.add(new ShowTemplate("Interstellar", 1, dayOffset, "11:20 PM", "02:15 AM"));
 
         // Screen 2: Audi 2 (Dolby Atmos 4K - 150 seats)
-        list.add(new ShowTemplate("Bhool Bhulaiyaa 3", 2, dayOffset, "10:00 AM", "12:45 PM"));
-        list.add(new ShowTemplate("Fighter", 2, dayOffset, "01:45 PM", "04:40 PM"));
-        list.add(new ShowTemplate("Pushpa 2: The Rule", 2, dayOffset, "05:30 PM", "08:50 PM"));
-        list.add(new ShowTemplate("Stree 2", 2, dayOffset, "09:30 PM", "12:05 AM"));
+        list.add(new ShowTemplate("Bhool Bhulaiyaa 3", 2, dayOffset, "09:30 AM", "12:15 PM"));
+        list.add(new ShowTemplate("Fighter", 2, dayOffset, "01:00 PM", "03:50 PM"));
+        list.add(new ShowTemplate("Stree 2", 2, dayOffset, "04:30 PM", "07:05 PM"));
+        list.add(new ShowTemplate("Singham Again", 2, dayOffset, "07:45 PM", "10:35 PM"));
+        list.add(new ShowTemplate("Pushpa 2: The Rule", 2, dayOffset, "11:05 PM", "02:25 AM"));
 
         // Screen 3: Audi 3 (Cine Royale 3D - 300 seats)
-        list.add(new ShowTemplate("Top Gun: Maverick", 3, dayOffset, "09:45 AM", "12:10 PM"));
-        list.add(new ShowTemplate("Mufasa: The Lion King", 3, dayOffset, "01:30 PM", "03:45 PM"));
-        list.add(new ShowTemplate("Jawan", 3, dayOffset, "05:15 PM", "08:15 PM"));
-        list.add(new ShowTemplate("Dune: Part Two", 3, dayOffset, "09:00 PM", "11:55 PM"));
+        list.add(new ShowTemplate("Mufasa: The Lion King", 3, dayOffset, "09:15 AM", "11:25 AM"));
+        list.add(new ShowTemplate("Pushpa 2: The Rule", 3, dayOffset, "12:00 PM", "03:20 PM"));
+        list.add(new ShowTemplate("Gladiator II", 3, dayOffset, "04:00 PM", "06:35 PM"));
+        list.add(new ShowTemplate("Deadpool & Wolverine", 3, dayOffset, "07:15 PM", "09:30 PM"));
+        list.add(new ShowTemplate("Dune: Part Two", 3, dayOffset, "10:15 PM", "01:05 AM"));
 
         return list;
     }
 
-    // Schedule Pattern 2 (Rotated non-overlapping slots featuring RRR, Oppenheimer, Gladiator II)
+    // Schedule Pattern 2 (Rotated non-overlapping slots with 2-3 screens for latest hits)
     private static List<ShowTemplate> getPattern2Templates(int dayOffset) {
         List<ShowTemplate> list = new ArrayList<>();
 
         // Screen 1: Audi 1 (Grand IMAX - 200 seats)
-        list.add(new ShowTemplate("Avatar: The Way of Water", 1, dayOffset, "09:30 AM", "12:45 PM"));
-        list.add(new ShowTemplate("Gladiator II", 1, dayOffset, "01:30 PM", "04:15 PM"));
-        list.add(new ShowTemplate("Dune: Part Two", 1, dayOffset, "05:00 PM", "07:55 PM"));
-        list.add(new ShowTemplate("Interstellar", 1, dayOffset, "08:45 PM", "11:45 PM"));
+        list.add(new ShowTemplate("Avatar: The Way of Water", 1, dayOffset, "09:00 AM", "12:15 PM"));
+        list.add(new ShowTemplate("Dune: Part Two", 1, dayOffset, "01:00 PM", "03:50 PM"));
+        list.add(new ShowTemplate("Gladiator II", 1, dayOffset, "04:30 PM", "07:05 PM"));
+        list.add(new ShowTemplate("Pushpa 2: The Rule", 1, dayOffset, "07:45 PM", "11:05 PM"));
+        list.add(new ShowTemplate("The Dark Knight", 1, dayOffset, "11:35 PM", "02:10 AM"));
 
         // Screen 2: Audi 2 (Dolby Atmos 4K - 150 seats)
-        list.add(new ShowTemplate("Singham Again", 2, dayOffset, "10:00 AM", "12:50 PM"));
-        list.add(new ShowTemplate("Pushpa 2: The Rule", 2, dayOffset, "01:45 PM", "05:05 PM"));
-        list.add(new ShowTemplate("RRR", 2, dayOffset, "05:45 PM", "08:55 PM"));
-        list.add(new ShowTemplate("Jawan", 2, dayOffset, "09:30 PM", "12:25 AM"));
+        list.add(new ShowTemplate("Singham Again", 2, dayOffset, "09:30 AM", "12:20 PM"));
+        list.add(new ShowTemplate("Pushpa 2: The Rule", 2, dayOffset, "01:00 PM", "04:20 PM"));
+        list.add(new ShowTemplate("Bhool Bhulaiyaa 3", 2, dayOffset, "05:00 PM", "07:45 PM"));
+        list.add(new ShowTemplate("Stree 2", 2, dayOffset, "08:15 PM", "10:50 PM"));
+        list.add(new ShowTemplate("Jawan", 2, dayOffset, "11:20 PM", "02:15 AM"));
 
         // Screen 3: Audi 3 (Cine Royale 3D - 300 seats)
-        list.add(new ShowTemplate("Spider-Man: Across The Spider-Verse", 3, dayOffset, "09:45 AM", "12:15 PM"));
-        list.add(new ShowTemplate("Deadpool & Wolverine", 3, dayOffset, "01:30 PM", "03:50 PM"));
-        list.add(new ShowTemplate("Oppenheimer", 3, dayOffset, "05:15 PM", "08:25 PM"));
-        list.add(new ShowTemplate("Kalki 2898 AD", 3, dayOffset, "09:00 PM", "12:10 AM"));
+        list.add(new ShowTemplate("Spider-Man: Across The Spider-Verse", 3, dayOffset, "09:15 AM", "11:40 AM"));
+        list.add(new ShowTemplate("Stree 2", 3, dayOffset, "12:30 PM", "03:05 PM"));
+        list.add(new ShowTemplate("Oppenheimer", 3, dayOffset, "03:45 PM", "06:50 PM"));
+        list.add(new ShowTemplate("Kalki 2898 AD", 3, dayOffset, "07:30 PM", "10:35 PM"));
+        list.add(new ShowTemplate("Gladiator II", 3, dayOffset, "11:05 PM", "01:40 AM"));
 
         return list;
     }

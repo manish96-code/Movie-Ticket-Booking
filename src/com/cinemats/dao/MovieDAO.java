@@ -139,7 +139,7 @@ public class MovieDAO {
                     + "COALESCE(release_date, '') AS release_date, "
                     + "COALESCE(is_gst_applicable, 1) AS is_gst_applicable, "
                     + "COALESCE(gst_rate, 18.00) AS gst_rate "
-                    + "FROM movies ORDER BY id ASC";
+                    + "FROM movies ORDER BY CASE WHEN status = 'NOW_SHOWING' THEN 0 WHEN status = 'UPCOMING' THEN 1 ELSE 2 END, release_date DESC, id DESC";
             try (Connection conn = DBConnection.getConnection();
                  Statement stmt = conn.createStatement();
                  ResultSet rs = stmt.executeQuery(sql)) {
